@@ -6,12 +6,12 @@ Connect Odoo with TDPrint for macOS to print industrial labels,
 batch labels, delivery documents, barcodes, QR codes and traceability outputs
 using real Odoo data.
     """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Inventory/Inventory",
     "author": "TDPrint",
     "website": "https://tdprint.app",
     "license": "LGPL-3",
-    "depends": ["base", "stock", "product", "sale"],
+    "depends": ["base", "stock", "product"],
     "data": [
         "security/ir.model.access.csv",
         "views/tdprint_config_views.xml",
