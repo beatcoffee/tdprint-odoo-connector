@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Inherit stock picking form view -->
+    <record id="view_picking_form_tdprint" model="ir.ui.view">
+        <field name="name">stock.picking.form.tdprint</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_print_tdprint"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-print"
+                        invisible="state not in ['assigned', 'done']"
+                        context="{'default_picking_id': id}">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Print with</span>
+                        <span class="o_stat_text">TDPrint</span>
+                    </div>
+                </button>
+            </div>
+
+            <field name="state" position="after">
+                <field name="tdprint_status" readonly="1"/>
+                <field name="tdprint_print_requested_at" readonly="1"
+                       invisible="not tdprint_print_requested_at"/>
+                <field name="tdprint_printed_at" readonly="1"
+                       invisible="not tdprint_printed_at"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Inherit stock picking list view -->
+    <record id="view_picking_tree_tdprint" model="ir.ui.view">
+        <field name="name">stock.picking.list.tdprint</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <field name="state" position="after">
+                <field name="tdprint_status" optional="show"/>
+                <field name="tdprint_printed" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Search view with TDPrint filters -->
+    <record id="view_picking_search_tdprint" model="ir.ui.view">
+        <field name="name">stock.picking.search.tdprint</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_internal_search"/>
+        <field name="arch" type="xml">
+            <filter name="late" position="after">
+                <separator/>
+                <filter name="tdprint_pending" string="TDPrint Pending"
+                        domain="[('tdprint_status', '=', 'pending')]"/>
+                <filter name="tdprint_printed" string="TDPrint Printed"
+                        domain="[('tdprint_printed', '=', True)]"/>
+                <filter name="tdprint_not_requested" string="TDPrint Not Requested"
+                        domain="[('tdprint_status', '=', 'not_requested')]"/>
+                <filter name="tdprint_failed" string="TDPrint Failed"
+                        domain="[('tdprint_status', '=', 'failed')]"/>
+            </filter>
+        </field>
+    </record>
+
+</odoo>

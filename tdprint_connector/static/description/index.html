@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>TDPrint Connector for Odoo</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; line-height: 1.6; }
+        h1 { color: #2c5282; border-bottom: 2px solid #2c5282; padding-bottom: 10px; }
+        h2 { color: #2d3748; margin-top: 30px; }
+        .highlight { background-color: #e6fffa; padding: 15px; border-left: 4px solid #38b2ac; margin: 20px 0; }
+        .requirement { background-color: #fff5f5; padding: 15px; border-left: 4px solid #e53e3e; margin: 20px 0; }
+        .feature-list { list-style-type: none; padding: 0; }
+        .feature-list li { padding: 8px 0; border-bottom: 1px solid #e2e8f0; }
+        .feature-list li::before { content: "✓ "; color: #38a169; font-weight: bold; }
+        .steps { counter-reset: step-counter; }
+        .steps li { counter-increment: step-counter; margin-bottom: 15px; }
+        .steps li::marker { content: counter(step-counter) ". "; }
+    </style>
+</head>
+<body>
+
+    <h1>TDPrint Connector for Odoo</h1>
+
+    <div class="highlight">
+        <strong>Connect Odoo data with TDPrint print workflows.</strong><br/>
+        Print industrial labels, delivery documents, and traceability outputs using real Odoo data with professional label templates.
+    </div>
+
+    <h2>What This Module Does</h2>
+    <p>This module is the <strong>Odoo connector</strong> for TDPrint. It provides the bridge between your Odoo business data and TDPrint's professional printing capabilities.</p>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <img src="screenshots/main_view.png" alt="TDPrint Connector main view" style="max-width: 100%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"/>
+        <p style="font-style: italic; margin-top: 10px; color: #666;">TDPrint Connector successfully installed in Odoo</p>
+    </div>
+
+    <ul class="feature-list">
+        <li>Add "Print with TDPrint" buttons to delivery orders</li>
+        <li>Track printing status directly in Odoo</li>
+        <li>Sync product data with TDPrint templates</li>
+        <li>API endpoints for TDPrint to fetch pending print jobs</li>
+        <li>Batch label printing for stock pickings</li>
+        <li>Product-specific label template configuration</li>
+    </ul>
+
+    <div class="requirement">
+        <strong>Important:</strong> This module requires <strong>TDPrint for macOS</strong> to be installed and running on your Mac.
+        TDPrint handles template design, preview, and local printing to Brother TD-4550DNWB printers.
+    </div>
+
+    <h2>How It Works</h2>
+    <ol class="steps">
+        <li><strong>Odoo manages business data</strong> - Products, stock pickings, deliveries, and lot numbers stay in your Odoo system</li>
+        <li><strong>Request printing</strong> - Click "Print with TDPrint" button on delivery orders</li>
+        <li><strong>TDPrint handles printing</strong> - The macOS app fetches data via API, applies templates, and prints locally</li>
+        <li><strong>Status tracking</strong> - Printing status is tracked back in Odoo (Pending, Printed, Failed)</li>
+    </ol>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <img src="screenshots/picking_button.png" alt="Print with TDPrint button" style="max-width: 100%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"/>
+        <p style="font-style: italic; margin-top: 10px; color: #666;">"Print with TDPrint" button available on delivery orders</p>
+    </div>
+
+    <h2>Perfect For</h2>
+    <ul>
+        <li>Warehouses using Brother TD-4550DNWB label printers</li>
+        <li>Operations requiring industrial-quality labels with barcodes/QR codes</li>
+        <li>Businesses needing batch label printing for deliveries</li>
+        <li>Teams wanting professional label templates with Odoo integration</li>
+        <li>Mac-based operations (TDPrint runs on macOS)</li>
+    </ul>
+
+    <h2>Setup Requirements</h2>
+    <div class="requirement">
+        <ol>
+            <li><strong>Install TDPrint for macOS</strong> from <a href="https://tdprint.app" target="_blank">tdprint.app</a></li>
+            <li><strong>Enable API in TDPrint</strong> preferences</li>
+            <li><strong>Configure this module</strong> with API endpoint and key</li>
+            <li><strong>Brother TD-4550DNWB printer</strong> connected to your Mac</li>
+        </ol>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <img src="screenshots/settings.png" alt="TDPrint Configuration" style="max-width: 100%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"/>
+        <p style="font-style: italic; margin-top: 10px; color: #666;">Easy configuration in Inventory → TDPrint → Configuration</p>
+    </div>
+
+    <h2>What You Get</h2>
+    <ul>
+        <li><strong>Professional Templates</strong> - TDPrint provides industrial-grade label templates</li>
+        <li><strong>Real-time Preview</strong> - See exactly how labels will print before printing</li>
+        <li><strong>Batch Processing</strong> - Print multiple labels from delivery orders</li>
+        <li><strong>Status Tracking</strong> - Monitor print status directly in Odoo</li>
+        <li><strong>Brother Integration</strong> - Optimized for TD-4550DNWB industrial printer</li>
+    </ul>
+
+    <div style="text-align: center; margin: 30px 0;">
+        <img src="screenshots/product_tdprint_tab.png" alt="TDPrint product settings" style="max-width: 100%; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);"/>
+        <p style="font-style: italic; margin-top: 10px; color: #666;">Configure label templates and auto-print settings per product</p>
+    </div>
+
+    <h2>Support & Documentation</h2>
+    <p>For setup guides, troubleshooting, and advanced configuration:</p>
+    <ul>
+        <li>Visit <a href="https://tdprint.app" target="_blank">tdprint.app</a></li>
+        <li>Check TDPrint documentation in the macOS app</li>
+        <li>Configure API settings in TDPrint Preferences</li>
+    </ul>
+
+    <div class="highlight">
+        <strong>Ready to print professional labels?</strong><br/>
+        Install this module, download TDPrint for macOS, and connect your Brother printer for industrial-quality label printing integrated with your Odoo workflows.
+    </div>
+
+</body>
+</html>
